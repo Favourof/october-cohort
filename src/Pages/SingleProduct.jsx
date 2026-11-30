@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 import {
     Card,
     CardAction,
@@ -11,20 +11,27 @@ import {
 import { Badge } from 'lucide-react'
 import { toast } from "@/components/ui/toast"
 import { Button } from '@base-ui/react'
+import { privateInstance, publicInstance } from '@/lib/axios'
 
 export const SingleProduct = () => {
     const [product, setProduct] = useState(null)
       const [loading, setLoading] = useState(false)
     const params = useParams()
+      const [productId, setProductId] = useState(null)
 
     const { id } = params
+    const navigate = useNavigate()
+    // console.log(id);
+    
 
     const handleSingleProduct = async () => {
         setLoading(true)
         try {
-            const res = await fetch(`http://localhost:4000/product/${id}`)
+            const res = await publicInstance.get(`/product/${id}`)
+            console.log(res);
+            
 
-            if (!res.ok) {
+            if (res.status !== 200) {
                 if (res.status === 404) {
                     toast.add({
                         title: "Not Found",
@@ -40,12 +47,14 @@ export const SingleProduct = () => {
                 }
                 return;
             }
+            console.log(res.data.product);
+            
 
-            const resJson = await res.json();
-            setProduct(resJson.product);
+            setProduct(res.data.product);
+            setProductId(id)
             toast.add({
-                title: resJson.status,
-                description: resJson.message,
+                title: res.data.status,
+                description: res.data.message,
             });
         } catch (error) {
             toast.add({
@@ -57,6 +66,43 @@ export const SingleProduct = () => {
             setLoading(false)
         }
     };
+
+    const handleDeleteProduct = async (id)=>{
+        console.log(productId, "fkjvebnifuvbiuerv iewr");
+        
+        try {
+            const res = await privateInstance.delete(`product/${productId}`)
+            console.log(res);
+            
+            
+            if (res.data.status !== 200) {
+                if (res.status === 404) {
+                    toast.add({
+                        title: "Not Found",
+                        description: `Product with id "${id}" does not exist.`,
+                        variant: "destructive",
+                    });
+                }
+                return;
+            }
+             toast.add({
+                        title: "Not Found",
+                        description: `Product Deleted succefully`,
+                    });
+                    navigate("/")
+
+
+
+            
+        } catch (error) {
+            console.log(error);
+               toast.add({
+                title: "Network Error",
+                description: error.message,
+                variant: "destructive",
+            });
+        }
+    }
 
 
 useEffect(() => {
@@ -86,7 +132,7 @@ return (
                 </CardDescription>
             </CardHeader>
             <CardFooter>
-                <Button className="w-full">Delete</Button>
+                <Button className="w-full" onClick={handleDeleteProduct}>Delete</Button>
             </CardFooter>
         </Card>}
 

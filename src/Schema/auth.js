@@ -26,10 +26,10 @@
     error: "Password must be a string",
   })
   .min(8, { error: "Password must be at least 8 characters" })
-  .max(32, { error: "Password must not exceed 32 characters" })
-  .regex(/[A-Z]/, { error: "Must contain at least one uppercase letter" })
-  .regex(/[a-z]/, { error: "Must contain at least one lowercase letter" })
-  .regex(/[0-9]/, { error: "Must contain at least one number" })
-  .regex(/[^A-Za-z0-9]/, { error: "Must contain at least one special character" }),   
+  // .max(32, { error: "  Password must not exceed 32 characters" })
+  // .regex(/[A-Z]/, { error: "Must contain at least one uppercase letter" })
+  // .regex(/[a-z]/, { error: "Must contain at least one lowercase letter" })
+  // .regex(/[0-9]/, { error: "Must contain at least one number" })
+  // .regex(/[^A-Za-z0-9]/, { error: "Must contain at least one special character" }),   
     
   })
