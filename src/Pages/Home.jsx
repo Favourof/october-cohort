@@ -20,7 +20,7 @@ import { ThemeContext } from "@/context/ThemeContext/ThemeContext"
 export const Home = () => {
     const [count, setCount] = useState(1)
     const navigate = useNavigate()
-    const {theme, ToggleTheme} =useContext(ThemeContext) 
+  
 
     // let counter = 0
 
@@ -101,7 +101,7 @@ export const Home = () => {
         <div >
             <h1 className={`text-2xl ${theme==="light"? "text-black": "text-red-800"}`}>Hello WOrld</h1>
             <p className="text-primary">{theme}</p>
-            <button  onClick={ToggleTheme}>toggle theme</button>
+           
             {/* {product.length < 1 && <div>
                 <p>PRoduct not avaliable</p>
             <div ><Button click={handleIncrement} text="Retry"  bg='green' color='purple'  /></div>

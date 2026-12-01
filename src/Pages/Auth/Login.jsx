@@ -6,10 +6,12 @@ import { loginSchema } from '@/Schema/auth'
 import { publicInstance } from '@/lib/axios'
 import { toast } from '@/components/ui/toast'
 import { useNavigate } from 'react-router-dom'
+import { useContext } from 'react'
+import { AuthContext } from '@/context/AuthContext/AuthContext'
 
 export const Login = () => {
   const navigate = useNavigate()
-
+  const {logIn} = useContext(AuthContext)
   const {register, handleSubmit, formState:{errors}}=useForm({
     resolver:zodResolver(loginSchema)
   })
@@ -23,7 +25,9 @@ export const Login = () => {
         
         if (res.status == 200) {
           console.log(res.data);
-          localStorage.setItem("token", res.data.token)
+          const token = res.data.token
+          const user = res.data.user
+          logIn({user, token})
           navigate('/')
           toast.add({
                     title: res.data.status? "success" : "error",
